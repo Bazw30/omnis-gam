@@ -30,8 +30,31 @@ mkdir -p "$REPORT_DIR" "$(dirname "$LOG_FILE")"
   -ReportExportPath="$REPORT_DIR" \
   -AbsLog="$LOG_FILE" 2>&1 | tee "$LOG_FILE"
 
-grep -q "Omnis.Experience.Systems" "$LOG_FILE" || {
-  echo "Native Omnis Unreal automation test did not execute." >&2
+REQUIRED_TESTS=(
+  "Omnis.Experience.Systems"
+  "Omnis.Narrative.CharacterLifeState"
+  "Omnis.Narrative.QuestFailureConsequences"
+  "Omnis.Economy.AutonomousRegionalProduction"
+  "Omnis.Persistence.SnapshotRoundTrip"
+  "Omnis.Time.CalendarBoundaries"
+  "Omnis.Economy.SupplyDemandRoundTrip"
+  "Omnis.Runtime.Foundation"
+)
+
+for test_name in "${REQUIRED_TESTS[@]}"; do
+  grep -Fq "$test_name" "$LOG_FILE" || {
+    echo "Required native Unreal Automation test did not appear: $test_name" >&2
+    exit 1
+  }
+done
+
+if grep -Eq 'Result=Failed|Result=\\{Failed\\}|Automation Test Failed|Test Completed\\. Result=Failed' "$LOG_FILE"; then
+  echo "Unreal Automation reported a failed test." >&2
+  exit 1
+fi
+
+grep -q "Automation Test Queue Empty" "$LOG_FILE" || {
+  echo "Unreal Automation did not report an empty test queue." >&2
   exit 1
 }
 
