@@ -185,6 +185,9 @@ jobs:
           path: |
             Saved/Logs/
             Saved/Automation/
+            Content/Omnis/Maps/
+            Content/Omnis/Art/
+            Content/Omnis/Materials/
             Build/Omnis/Windows/
             Build/OmnisServer/Windows/
             Build/ReleaseChannel/
