@@ -9,14 +9,14 @@ New-Item -ItemType Directory -Force -Path $logDir,$reportDir | Out-Null
 if (!(Test-Path $project)) { throw "Missing project: $project" }
 if (!(Test-Path $editor)) { throw "UnrealEditor-Cmd.exe missing: $editor" }
 
-$args = @(
+$ueArgs = @(
     $project, "-unattended", "-nop4", "-nosplash", "-nullrhi",
     "-ExecCmds=Automation RunTests Omnis; Quit",
     "-TestExit=Automation Test Queue Empty",
     "-ReportExportPath=$reportDir",
     "-AbsLog=$log"
 )
-& $editor @args 2>&1 | Tee-Object -FilePath $log
+& $editor @ueArgs 2>&1 | Tee-Object -FilePath $log
 if ($LASTEXITCODE -ne 0) { throw "Unreal Automation exited with code $LASTEXITCODE. Log: $log" }
 
 $requiredTests = @(
