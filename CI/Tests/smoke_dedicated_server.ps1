@@ -1,6 +1,7 @@
 $ErrorActionPreference = "Stop"
 $root = $env:GITHUB_WORKSPACE
-$exe = Get-ChildItem -Path (Join-Path $root "Build/OmnisServer/Windows") -Filter "OmnisServer.exe" -File -Recurse | Select-Object -First 1
+$packageRoot = if ($env:OMNIS_SERVER_PACKAGE_ROOT) { $env:OMNIS_SERVER_PACKAGE_ROOT } else { Join-Path $root "Build/OmnisServer/Windows" }
+$exe = Get-ChildItem -Path $packageRoot -Filter "OmnisServer.exe" -File -Recurse | Select-Object -First 1
 if ($null -eq $exe) { throw "Packaged OmnisServer.exe was not found." }
 $log = Join-Path $exe.DirectoryName "omnis-server-smoke.log"
 if (Test-Path $log) { Remove-Item -LiteralPath $log -Force }
