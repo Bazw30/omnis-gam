@@ -76,6 +76,8 @@ def main() -> int:
         ROOT / "CI/Tests/run_unreal_automation.ps1",
         ROOT / "CI/Tests/smoke_client.ps1",
         ROOT / "CI/Tests/smoke_dedicated_server.ps1",
+        ROOT / "CI/Release/promote_candidate.ps1",
+        ROOT / "Docs/BUILD/UE58_SELF_HOSTED_RUNNER.md",
         ROOT / "Tests",
         ROOT / "CI/Tests/run_unreal_automation.sh",
         ROOT / "Tools/Build/build_omnis.sh",
