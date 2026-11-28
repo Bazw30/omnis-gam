@@ -13,6 +13,12 @@ on:
       - "Tools/Editor/**"
       - "CI/Build/**"
       - "CI/Tests/**"
+      - "CI/Quality/**"
+      - "CI/Release/**"
+      - "Docs/BUILD/**"
+      - ".clang-format"
+      - ".github/workflows/omnis-repository-validation.yml"
+      - ".github/workflows/omnis-ue58-native-build.yml"
       - ".github/workflows/ue58-windows-build.yml"
       - "Omnis.uproject"
 
