@@ -6,6 +6,8 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
 
 permissions:
   contents: read
@@ -32,6 +34,27 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "24"
+
+      - name: Run non-destructive Poka-Yoke guard and safe repairs
+        run: python CI/Quality/omnis_guard.py --fix-safe
+
+      - name: Preserve safe-fix patch for review (never auto-commit)
+        if: always()
+        shell: bash
+        run: |
+          if ! git diff --quiet; then
+            git diff --binary > omnis-safe-fixes.patch
+            echo "Safe formatting-only changes captured for human review."
+          fi
+
+      - name: Upload safe-fix patch when needed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: omnis-safe-fixes-${{ github.run_id }}
+          path: omnis-safe-fixes.patch
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Validate repository tests
         run: python -m unittest discover -s Tests -p 'test_*.py' -v
