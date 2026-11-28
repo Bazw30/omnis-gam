@@ -117,7 +117,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          & "$env:GITHUB_WORKSPACE/CI/Tests/run_unreal_automation.ps1"
+          & (Join-Path $env:GITHUB_WORKSPACE "CI/Tests/run_unreal_automation.ps1")
 
       - name: Cook and package Win64 client
         shell: pwsh
@@ -140,7 +140,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          & "$env:GITHUB_WORKSPACE/CI/Tests/smoke_client.ps1"
+          & (Join-Path $env:GITHUB_WORKSPACE "CI/Tests/smoke_client.ps1")
 
       - name: Cook and package Win64 dedicated server
         shell: pwsh
@@ -163,7 +163,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          & "$env:GITHUB_WORKSPACE/CI/Tests/smoke_dedicated_server.ps1"
+          & (Join-Path $env:GITHUB_WORKSPACE "CI/Tests/smoke_dedicated_server.ps1")
 
       - name: Preserve build, world, test and release evidence
         if: always()
