@@ -165,6 +165,12 @@ jobs:
           $ErrorActionPreference = "Stop"
           & (Join-Path $env:GITHUB_WORKSPACE "CI/Tests/smoke_dedicated_server.ps1")
 
+      - name: Promote candidate atomically with automatic rollback
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          & (Join-Path $env:GITHUB_WORKSPACE "CI/Release/promote_candidate.ps1") -ClientPackage (Join-Path $env:GITHUB_WORKSPACE "Build/Omnis/Windows/$env:RUN_ID") -ServerPackage (Join-Path $env:GITHUB_WORKSPACE "Build/OmnisServer/Windows/$env:RUN_ID") -ReleaseRoot (Join-Path $env:GITHUB_WORKSPACE "Build/ReleaseChannel")
+
       - name: Preserve build, world, test and release evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -175,5 +181,6 @@ jobs:
             Saved/Automation/
             Build/Omnis/Windows/
             Build/OmnisServer/Windows/
+            Build/ReleaseChannel/
           if-no-files-found: warn
           retention-days: 30
