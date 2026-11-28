@@ -4,7 +4,7 @@ $exe = Get-ChildItem -Path (Join-Path $root "Build/Omnis/Windows") -Filter "Omni
 if ($null -eq $exe) { throw "Packaged Omnis.exe was not found." }
 $log = Join-Path $exe.DirectoryName "omnis-client-smoke.log"
 if (Test-Path $log) { Remove-Item -LiteralPath $log -Force }
-$process = Start-Process -FilePath $exe.FullName -ArgumentList @("-game","-nullrhi","-unattended","-log","-port=17778","-AbsLog=$log") -WorkingDirectory $exe.DirectoryName -PassThru
+$process = Start-Process -FilePath $exe.FullName -ArgumentList @("-game","-nullrhi","-unattended","-log","-port=17778","-AbsLog=`"$log`"") -WorkingDirectory $exe.DirectoryName -PassThru
 try {
     $ready = $false
     for ($i=0; $i -lt 60; $i++) {
