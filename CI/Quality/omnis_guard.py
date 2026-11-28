@@ -68,6 +68,10 @@ def main() -> int:
     required = [
         ROOT / "Omnis.uproject",
         ROOT / "Source/Omnis",
+        ROOT / "Source/Omnis.Target.cs",
+        ROOT / "Source/OmnisEditor.Target.cs",
+        ROOT / "Source/OmnisServer.Target.cs",
+        ROOT / ".clang-format",
         ROOT / "Tests",
         ROOT / "CI/Tests/run_unreal_automation.sh",
         ROOT / "Tools/Build/build_omnis.sh",
