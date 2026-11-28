@@ -48,7 +48,7 @@ for test_name in "${REQUIRED_TESTS[@]}"; do
   }
 done
 
-if grep -Eq 'Result=Failed|Result=\\{Failed\\}|Automation Test Failed|Test Completed\\. Result=Failed' "$LOG_FILE"; then
+if grep -Eq 'Result=Failed|Result=\{Failed\}|Automation Test Failed|Test Completed\. Result=Failed' "$LOG_FILE"; then
   echo "Unreal Automation reported a failed test." >&2
   exit 1
 fi
