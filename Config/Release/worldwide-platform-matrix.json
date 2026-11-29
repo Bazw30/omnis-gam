@@ -9,7 +9,7 @@
       "id": "windows-pc",
       "platform": "PC Windows",
       "build_target": "Win64",
-      "runner_label": "omnis-ue58-windows",
+      "runner_label": "omnis-ue58",
       "required_evidence": [
         "uht_ubt",
         "automation",
