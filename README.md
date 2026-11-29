@@ -41,3 +41,11 @@ El vertical slice integra:
 - ciclo narrativo y Nexo.
 
 Los assets nativos UAsset y el mapa UMAP se generan exclusivamente dentro de Unreal Engine 5.8 mediante CI. No se crean binarios ficticios para aparentar materialización.
+
+## Objetivo de lanzamiento mundial
+
+OMNIS se prepara como producto multiplataforma con destino a **PlayStation 5, Xbox Series X|S, Xbox Cloud Gaming y PC Windows**, con **multijugador en línea**. Cross-play y cross-progression son objetivos de producto sujetos a integración técnica y aprobación de los titulares de cada plataforma.
+
+La matriz oficial de destinos, evidencias y gates se mantiene en [`Config/Release/worldwide-platform-matrix.json`](Config/Release/worldwide-platform-matrix.json). El proceso de construcción, QA, certificación, publicación, observabilidad y rollback se describe en [`Docs/RELEASE/WORLDWIDE_LAUNCH_RUNBOOK.md`](Docs/RELEASE/WORLDWIDE_LAUNCH_RUNBOOK.md). Los requisitos por fabricante se registran en [`Docs/RELEASE/PLATFORM_CERTIFICATION_MATRIX.md`](Docs/RELEASE/PLATFORM_CERTIFICATION_MATRIX.md).
+
+**Estado de lanzamiento:** preparación multiplataforma en curso; no declarar una plataforma acreditada hasta adjuntar build nativo, pruebas en hardware/servicio y aprobación oficial aplicable. La CI estática no sustituye la certificación ni la prueba del juego en Unreal Engine.
