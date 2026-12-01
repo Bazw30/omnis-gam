@@ -82,5 +82,16 @@ class ConsolidationContractsTests(unittest.TestCase):
         self.assertNotIn("rm -rf", server)
 
 
+    def test_all_narrative_automation_tests_are_development_guarded(self):
+        source = (
+            ROOT
+            / "Source/Omnis/Developer/Automation/OmnisNarrativeLifeAutomationTests.cpp"
+        ).read_text(encoding="utf-8")
+        self.assertTrue(source.lstrip().startswith("#if WITH_DEV_AUTOMATION_TESTS"))
+        self.assertTrue(source.rstrip().endswith("#endif"))
+        self.assertEqual(source.count("#if WITH_DEV_AUTOMATION_TESTS"), 1)
+        self.assertEqual(source.count("#endif"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
