@@ -41,3 +41,18 @@ El vertical slice integra:
 - ciclo narrativo y Nexo.
 
 Los assets nativos UAsset y el mapa UMAP se generan exclusivamente dentro de Unreal Engine 5.8 mediante CI. No se crean binarios ficticios para aparentar materialización.
+
+## Objetivo de lanzamiento mundial
+
+OMNIS se prepara como producto multiplataforma con destino a **PlayStation 5, Xbox Series X|S, Xbox Cloud Gaming y PC Windows**, con **multijugador en línea**. Cross-play y cross-progression son objetivos de producto sujetos a integración técnica y aprobación de los titulares de cada plataforma.
+
+La matriz oficial de destinos, evidencias y gates se mantiene en [`Config/Release/worldwide-platform-matrix.json`](Config/Release/worldwide-platform-matrix.json). El proceso de construcción, QA, certificación, publicación, observabilidad y rollback se describe en [`Docs/RELEASE/WORLDWIDE_LAUNCH_RUNBOOK.md`](Docs/RELEASE/WORLDWIDE_LAUNCH_RUNBOOK.md). Los requisitos por fabricante se registran en [`Docs/RELEASE/PLATFORM_CERTIFICATION_MATRIX.md`](Docs/RELEASE/PLATFORM_CERTIFICATION_MATRIX.md).
+
+**Estado de lanzamiento:** preparación multiplataforma en curso; no declarar una plataforma acreditada hasta adjuntar build nativo, pruebas en hardware/servicio y aprobación oficial aplicable. La CI estática no sustituye la certificación ni la prueba del juego en Unreal Engine.
+
+## Estado de certificación y preparación de release
+
+OMNIS mantiene Unreal Engine 5.8 como motor principal. La ingeniería y la validación estática no equivalen a una build jugable certificada. Consulta el [registro de readiness y los gates de release](Docs/RELEASE/OMNIS_RELEASE_READINESS_2026-12-01.md) antes de promover o distribuir cualquier candidato.
+
+Para comprobar una máquina Windows con Unreal 5.8, Visual Studio 2022 y Git LFS, usa el [preflight local de UE 5.8](Docs/BUILD/UE58_SELF_HOSTED_RUNNER.md). La PR #1 permanece Draft hasta que pasen UHT/UBT, Unreal Automation, materialización de mundo, cook/package y smoke tests de cliente y servidor en el mismo SHA.
+
