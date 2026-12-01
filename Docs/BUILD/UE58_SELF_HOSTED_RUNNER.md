@@ -14,6 +14,32 @@ El workflow `.github/workflows/ue58-windows-build.yml` compila y prueba OMNIS en
 - Espacio libre suficiente para compilar, cocinar y empaquetar cliente y servidor.
 - Acceso de red a GitHub y a los recursos del motor.
 
+
+## Preflight local antes de registrar el runner
+
+Desde la raíz del repositorio, abre PowerShell 7 y ajusta la ruta a la instalación real:
+
+    $env:UE_ENGINE_ROOT = "C:\Program Files\Epic Games\UE_5.8"
+    git lfs install
+    git lfs pull
+    pwsh -NoProfile -File Tools/Build/preflight_omnis_windows.ps1
+
+El preflight comprueba Unreal 5.8.x, UBT/UAT/Editor, Visual Studio 2022 con MSVC, los seis plugins propios, Git LFS y que los 63 OBJ ya no sean punteros LFS. Guarda un informe JSON en Saved/Logs/.
+
+Si pasa, puedes comprobar localmente los tres targets antes de configurar GitHub Actions:
+
+    pwsh -NoProfile -File Tools/Build/build_omnis_windows.ps1 -IncludeServer
+
+Este comando compila Editor, Game y Dedicated Server. No cocina ni empaqueta el juego y no sustituye el workflow completo. Conserva los logs; no declares el build aprobado si UBT devuelve errores.
+
+## Seguridad del runner
+
+- Usa una cuenta Windows dedicada y permisos mínimos.
+- Mantén la etiqueta omnis-ue58 solo en el equipo que tenga el motor/toolchain correcto.
+- No pegues el token de registro del runner en chats, issues, scripts versionados ni logs.
+- No habilites este runner para ejecutar código de forks o pull requests no confiables.
+- El workflow crea artefactos de evidencia; no publica automáticamente a Steam, Xbox, PlayStation ni otra tienda.
+
 ## Registrar el runner
 
 1. Abre el repositorio `jhonbaza403/omnis-game` en GitHub.
