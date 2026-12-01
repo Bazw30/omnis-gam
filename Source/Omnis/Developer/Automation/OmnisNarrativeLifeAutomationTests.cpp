@@ -91,8 +91,6 @@ bool FOmnisQuestFailureAutomation::RunTest(const FString& Parameters)
     return true;
 }
 
-#endif
-
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(
     FOmnisAutonomousRegionalEconomyAutomation,
@@ -131,3 +129,4 @@ bool FOmnisAutonomousRegionalEconomyAutomation::RunTest(const FString& Parameter
 
     return true;
 }
+#endif
