@@ -10,6 +10,23 @@ Unreal Engine 5.8.x es el motor principal. Unity 6.3 se conserva en `UnityProjec
 
 UBT ejecuta UHT dentro del flujo normal de compilación. No se mantiene una secuencia Windows paralela que vuelva a invocar el mismo proceso.
 
+## Preflight local de Windows
+
+Antes de registrar un runner o compilar en Windows, ejecuta desde la raíz del repositorio:
+
+    $env:UE_ENGINE_ROOT = "C:\Program Files\Epic Games\UE_5.8"
+    git lfs install
+    git lfs pull
+    pwsh -NoProfile -File Tools/Build/preflight_omnis_windows.ps1
+
+Usa la ruta real de tu motor. El script valida Unreal 5.8.x, UBT/UAT/Editor, Visual Studio 2022 con MSVC, los seis plugins propios y la hidratación de los 63 modelos OBJ. Es un preflight del entorno, no una compilación. Guarda un informe JSON en Saved/Logs/.
+
+Cuando el preflight pase, compila los tres targets:
+
+    pwsh -NoProfile -File Tools/Build/build_omnis_windows.ps1 -IncludeServer
+
+Este paso produce la evidencia de compilación UBT; el cook/package y los smoke tests siguen siendo gates independientes del workflow Windows.
+
 ## Materialización protegida
 
 El mapa `Content/Omnis/Maps/Omnis_OpenWorld.umap` se crea solo cuando no existe. Las dos entradas Python comprueban la ausencia del mapa antes de importar o crear contenido. Las mallas nativas existentes se validan y conservan; los OBJ se importan con `replace_existing=False`.
